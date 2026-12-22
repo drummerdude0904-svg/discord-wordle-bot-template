@@ -326,6 +326,19 @@ client.on(Events.MessageCreate, async (message) => {
   const channel = message.channel;
   if (!channel.isTextBased()) return;
 
+  const authorNames = [
+    message.author.username,
+    message.author.globalName,
+    message.member?.displayName,
+  ];
+  if (
+    USER_ID_MAP[message.author.id] === 'harry' ||
+    authorNames.some((name) => name && normalizeUserName(name) === 'harry')
+  ) {
+    await channel.send('bro thinks he can summon');
+    return;
+  }
+
   const matches: string[] = [];
   let before: string | undefined;
 
